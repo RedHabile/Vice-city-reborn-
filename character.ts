@@ -52,7 +52,7 @@ export function makeHuman(scene: Scene, _mats: Mats, look: Look, shadow?: Shadow
     return mesh;
   };
   const sphere = (name: string, parent: TransformNode, pos: [number, number, number], size: [number, number, number], color: RGB, finish = 'cloth') => {
-    const m = MeshBuilder.CreateSphere(name, { segments: 12, diameter: 1 }, scene);
+    const m = MeshBuilder.CreateSphere(name, { segments: 24, diameter: 1 }, scene);
     m.position.set(...pos); m.scaling.set(...size); return add(m, parent, color, finish);
   };
   const box = (name: string, parent: TransformNode, pos: [number, number, number], size: [number, number, number], color: RGB, finish = 'cloth') => {
@@ -98,14 +98,14 @@ export function makeHuman(scene: Scene, _mats: Mats, look: Look, shadow?: Shadow
   sphere('head', root, [0, 1.76, 0.015], [0.205, 0.255, 0.19], skin, 'skin');
   sphere('ear_l', root, [-0.199, 1.77, 0.015], [0.045, 0.075, 0.055], skin, 'skin');
   sphere('ear_r', root, [0.199, 1.77, 0.015], [0.045, 0.075, 0.055], skin, 'skin');
-  sphere('nose', root, [0, 1.735, 0.205], [0.045, 0.065, 0.055], skin, 'skin');
+  sphere('nose', root, [0, 1.735, 0.096], [0.045, 0.065, 0.055], skin, 'skin');
   for (const x of [-0.078, 0.078]) {
-    sphere('eye_white', root, [x, 1.79, 0.177], [0.047, 0.035, 0.018], white);
-    sphere('eye_iris', root, [x, 1.79, 0.195], [0.021, 0.024, 0.012], [0.12, 0.19, 0.23]);
-    sphere('eye_pupil', root, [x, 1.79, 0.204], [0.01, 0.015, 0.008], dark);
-    box('eyebrow', root, [x, 1.842, 0.183], [0.065, 0.014, 0.018], hair);
+    sphere('eye_white', root, [x, 1.79, 0.078], [0.047, 0.035, 0.018], white);
+    sphere('eye_iris', root, [x, 1.79, 0.091], [0.021, 0.024, 0.012], [0.12, 0.19, 0.23]);
+    sphere('eye_pupil', root, [x, 1.79, 0.099], [0.01, 0.015, 0.008], dark);
+    box('eyebrow', root, [x, 1.842, 0.082], [0.065, 0.014, 0.018], hair);
   }
-  box('mouth', root, [0, 1.675, 0.184], [0.065, 0.012, 0.014], [0.32, 0.12, 0.11]);
+  box('mouth', root, [0, 1.675, 0.085], [0.065, 0.012, 0.014], [0.32, 0.12, 0.11]);
   // Coiffures différentes avec mèches et volume à l'arrière.
   sphere('hair_cap', root, [0, 1.91, -0.005], [0.212, 0.13, 0.195], hair);
   sphere('hair_back', root, [0, 1.79, -0.105], [0.19, 0.2, 0.12], hair);
@@ -128,8 +128,8 @@ export function makeHuman(scene: Scene, _mats: Mats, look: Look, shadow?: Shadow
     box('cap_badge', root, [0, 1.96, 0.205], [0.045, 0.035, 0.008], metal, 'metal');
   }
   if (look.shades) {
-    for (const x of [-0.078, 0.078]) box('sunglass_lens', root, [x, 1.79, 0.205], [0.075, 0.045, 0.018], [0.025, 0.045, 0.065], 'metal');
-    box('sunglass_bridge', root, [0, 1.795, 0.212], [0.035, 0.012, 0.012], dark);
+    for (const x of [-0.078, 0.078]) box('sunglass_lens', root, [x, 1.79, 0.102], [0.075, 0.045, 0.018], [0.025, 0.045, 0.065], 'metal');
+    box('sunglass_bridge', root, [0, 1.795, 0.108], [0.035, 0.012, 0.012], dark);
   }
 
   // Bras articulés, mains séparées, poignets et détails de manche.
