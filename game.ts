@@ -3,7 +3,8 @@ import {
 } from './babylon';
 import { AudioSys } from './audio';
 import { JAX_LOOK, CAR_COLORS, INTRO_SHOTS, MISSIONS, START_CASH, type Line, type Mission, type NpcDef, type Step } from './missions';
-import { makeHuman, type Human } from './character';
+import { makeHuman, type Human, type Look } from './character';
+import { loadHumanModel } from './human-model';
 import { Mats } from './materials';
 import { Sky, WEATHER_FR, type WeatherName } from './sky';
 import { Peds, Traffic, type Blocker, type TCar } from './traffic';
@@ -64,7 +65,7 @@ export class Game {
   dialogue: { lines: Line[]; i: number; done: () => void } | null = null; prompt: { text: string; act: () => void } | null = null;
   // missions
   progress = 0; ms: { state: 'none' | 'pending' | 'active'; step: number; timer: number | null; cp: number; failT: number; target: TCar | null; auto: number } = { state: 'none', step: -1, timer: null, cp: 0, failT: 0, target: null, auto: 0 };
-  npcs: Npc[] = []; marker: TransformNode; markerMat: StandardMaterial; marker2: Mesh; objective = ''; objPos: Vec2 | null = null; objR = 10;
+  npcs: Npc[] = []; private humanModelFactory: Awaited<ReturnType<typeof loadHumanModel>> | null = null; marker: TransformNode; markerMat: StandardMaterial; marker2: Mesh; objective = ''; objPos: Vec2 | null = null; objR = 10;
   // système
   tier = 1; auto = true; maxTier = 2; private fpsAcc = 0; private fpsN = 0; private lowT = 0; private highT = 0; fps = 60;
   time = 0; private nightT = 0; minimap: HTMLCanvasElement | null = null; private mmT = 0; private boxes: Box[] = []; private blockers: Blocker[] = [];
@@ -105,7 +106,8 @@ export class Game {
     this.world = new World(this.scene, this.mats);
     const has = (i: number, j: number) => this.world.chunks.has(i + ',' + j);
     this.traffic = new Traffic(this.scene, this.mats, has, null); this.peds = new Peds(this.scene, this.mats, has, null);
-    this.human = makeHuman(this.scene, this.mats, JAX_LOOK, this.shadow); this.human.root.setEnabled(false);
+    try { this.humanModelFactory = await loadHumanModel(this.scene); } catch (error) { console.warn('Modèle humain importé indisponible, personnage de secours activé.', error); }
+    this.human = this.createHuman(JAX_LOOK, this.shadow); this.human.root.setEnabled(false);
     this.applyTier(this.tier);
     this.loadSave(false);
     const sx = this.px, sz = this.pz;
@@ -340,10 +342,13 @@ export class Game {
 
   // ------------------------------------------------------------------------------------ missions
   private mission(): Mission | null { return MISSIONS[this.progress] ?? null; }
+  private createHuman(look: Look, shadow?: ShadowGenerator | null): Human {
+    return this.humanModelFactory ? this.humanModelFactory(look, shadow) : makeHuman(this.scene, this.mats, look, shadow);
+  }
   private clearNpcs() { for (const n of this.npcs) n.human.dispose(); this.npcs = []; }
   private spawnNpcs(m: Mission) {
     this.clearNpcs();
-    for (const def of m.npcs) { const human = makeHuman(this.scene, this.mats, def.look, null); human.root.position.set(def.pos.x, 0.12, def.pos.z); human.root.rotation.y = def.face; this.npcs.push({ def, human }); }
+    for (const def of m.npcs) { const human = this.createHuman(def.look, null); human.root.position.set(def.pos.x, 0.12, def.pos.z); human.root.rotation.y = def.face; this.npcs.push({ def, human }); }
   }
   beginMission(idx: number, immediate: boolean) {
     this.progress = idx; const m = this.mission();
