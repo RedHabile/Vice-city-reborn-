@@ -1,0 +1,380 @@
+# Mint textured OBJ material package
+# Generated from a Mint GLB conversion.
+
+newmtl tshirt_white
+Kd 0.88 0.88 0.86
+d 1
+Tr 0
+illum 2
+
+newmtl tshirt_white
+Kd 0.88 0.88 0.86
+d 1
+Tr 0
+illum 2
+
+newmtl tshirt_white
+Kd 0.88 0.88 0.86
+d 1
+Tr 0
+illum 2
+
+newmtl tshirt_white
+Kd 0.88 0.88 0.86
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl hair
+Kd 0.035 0.025 0.018
+d 1
+Tr 0
+illum 2
+
+newmtl eye_white
+Kd 0.85 0.83 0.78
+d 1
+Tr 0
+illum 2
+
+newmtl iris
+Kd 0.16 0.09 0.04
+d 1
+Tr 0
+illum 2
+
+newmtl pupil
+Kd 0.01 0.01 0.01
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl hair
+Kd 0.035 0.025 0.018
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl eye_white
+Kd 0.85 0.83 0.78
+d 1
+Tr 0
+illum 2
+
+newmtl iris
+Kd 0.16 0.09 0.04
+d 1
+Tr 0
+illum 2
+
+newmtl pupil
+Kd 0.01 0.01 0.01
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl hair
+Kd 0.035 0.025 0.018
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl lips
+Kd 0.48 0.27 0.22
+d 1
+Tr 0
+illum 2
+
+newmtl lips
+Kd 0.48 0.27 0.22
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl tshirt_white
+Kd 0.88 0.88 0.86
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl tshirt_white
+Kd 0.88 0.88 0.86
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl skin
+Kd 0.6 0.4 0.29
+d 1
+Tr 0
+illum 2
+
+newmtl watch_strap
+Kd 0.03 0.03 0.03
+d 1
+Tr 0
+illum 2
+
+newmtl watch_steel
+Kd 0.75 0.76 0.78
+d 1
+Tr 0
+illum 2
+
+newmtl gold_chain
+Kd 0.92 0.72 0.38
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_seam
+Kd 0.5 0.42 0.3
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_seam
+Kd 0.5 0.42 0.3
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_upper
+Kd 0.82 0.82 0.8
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_sole
+Kd 0.93 0.92 0.88
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_accent
+Kd 0.08 0.09 0.11
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_upper
+Kd 0.82 0.82 0.8
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_seam
+Kd 0.5 0.42 0.3
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_beige
+Kd 0.6 0.51 0.37
+d 1
+Tr 0
+illum 2
+
+newmtl cargo_seam
+Kd 0.5 0.42 0.3
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_upper
+Kd 0.82 0.82 0.8
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_sole
+Kd 0.93 0.92 0.88
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_accent
+Kd 0.08 0.09 0.11
+d 1
+Tr 0
+illum 2
+
+newmtl sneaker_upper
+Kd 0.82 0.82 0.8
+d 1
+Tr 0
+illum 2

@@ -1,0 +1,18 @@
+{
+  "artifactVersion": 2,
+  "format": "obj",
+  "packaging": "zip",
+  "primaryPath": "A-highly-realistic-3D-human-male-NPC-for-a-premium-open-world-crime-action-video.obj",
+  "entries": [
+    {
+      "path": "A-highly-realistic-3D-human-male-NPC-for-a-premium-open-world-crime-action-video.obj",
+      "contentType": "text/plain; charset=utf-8",
+      "byteSize": 1547974
+    },
+    {
+      "path": "A-highly-realistic-3D-human-male-NPC-for-a-premium-open-world-crime-action-video.mtl",
+      "contentType": "text/plain; charset=utf-8",
+      "byteSize": 3284
+    }
+  ]
+}
