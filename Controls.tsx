@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode, type PointerEvent as RPE } from 'react';
-import { input, type Game, type HudState } from '../game/game';
+import { input, type Game, type HudState } from './game';
 
 const noCtx = (e: { preventDefault: () => void }) => e.preventDefault();
 
