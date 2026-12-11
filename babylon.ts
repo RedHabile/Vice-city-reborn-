@@ -1,0 +1,38 @@
+// Imports Babylon.js ciblés (tree-shaking) : réduit fortement la taille du bundle et la mémoire de build.
+import '@babylonjs/core/Engines/engine';
+import '@babylonjs/core/Engines/Extensions/engine.dynamicTexture';
+import '@babylonjs/core/Engines/Extensions/engine.renderTarget';
+import '@babylonjs/core/Engines/Extensions/engine.rawTexture';
+import '@babylonjs/core/Engines/Extensions/engine.dynamicBuffer';
+import '@babylonjs/core/Engines/Extensions/engine.uniformBuffer';
+import '@babylonjs/core/Engines/Extensions/engine.alpha';
+import '@babylonjs/core/Engines/Extensions/engine.cubeTexture';
+import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
+import '@babylonjs/core/Particles/particleSystemComponent';
+import '@babylonjs/core/Meshes/instancedMesh';
+import '@babylonjs/core/Culling/ray';
+import '@babylonjs/core/Materials/standardMaterial';
+
+export { Engine } from '@babylonjs/core/Engines/engine';
+export { Constants } from '@babylonjs/core/Engines/constants';
+export { Scene } from '@babylonjs/core/scene';
+export { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
+export { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
+export { Vector3 } from '@babylonjs/core/Maths/math.vector';
+export { Mesh } from '@babylonjs/core/Meshes/mesh';
+export { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
+export { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
+export { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+export { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
+export { Material } from '@babylonjs/core/Materials/material';
+export { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+export { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial';
+export { Effect } from '@babylonjs/core/Materials/effect';
+export { FresnelParameters } from '@babylonjs/core/Materials/fresnelParameters';
+export { Texture } from '@babylonjs/core/Materials/Textures/texture';
+export { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
+export { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
+export { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
+export { SpotLight } from '@babylonjs/core/Lights/spotLight';
+export { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
+export { ParticleSystem } from '@babylonjs/core/Particles/particleSystem';
