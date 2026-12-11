@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Game, HudState } from '../game/game';
+import type { Game, HudState } from './game';
 
 export function Loading({ hud }: { hud: HudState | null }) {
   const p = hud?.loading ?? 0;
