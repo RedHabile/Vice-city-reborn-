@@ -24,12 +24,12 @@ export class World {
 
   private plan(px: number, pz: number) {
     const ci = cellOf(px), cj = cellOf(pz); const want = new Map<string, Job>();
-    for (let di = -this.r1; di <= this.r1; di++) for (let dj = -this.r1; dj <= this.r1; dj++) {
+    const loadRadius = this.r1 + 1;\n    for (let di = -loadRadius; di <= loadRadius; di++) for (let dj = -loadRadius; dj <= loadRadius; dj++) {
       const i = ci + di, j = cj + dj; if (!this.ok(i, j)) continue;
       const d = Math.max(Math.abs(di), Math.abs(dj)); const dd = Math.hypot(di, dj);
       want.set(this.key(i, j), { i, j, lod: d <= this.r0 ? 0 : 1, d: dd });
     }
-    for (const [k, ch] of this.chunks) if (!want.has(k)) { this.free(ch); this.chunks.delete(k); }
+    for (const [k, ch] of this.chunks) {\n      const distance = Math.max(Math.abs(ch.i - ci), Math.abs(ch.j - cj));\n      if (distance > this.r1 + 2) { this.free(ch); this.chunks.delete(k); }\n    }
     this.queue = [];
     for (const [k, w] of want) { const ch = this.chunks.get(k); if (!ch || ch.lod !== w.lod) this.queue.push(w); }
     this.queue.sort((a, b) => a.lod - b.lod || a.d - b.d);
