@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Game, type HudState } from './game/game';
-import { Controls, LookLayer } from './ui/Controls';
-import { Cinematic, DialogueBox, GaragePanel, Hud, Loading, PauseMenu, Title } from './ui/Overlays';
+import { Game, type HudState } from './game';
+import { Controls, LookLayer } from './Controls';
+import { Cinematic, DialogueBox, GaragePanel, Hud, Loading, PauseMenu, Title } from './Overlays';
 
 let singleton: Game | null = null;
 
