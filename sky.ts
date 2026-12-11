@@ -78,7 +78,7 @@ export class Sky {
     this.mesh = MeshBuilder.CreateSphere('sky', { diameter: 1800, segments: 12 }, scene);
     this.mesh.material = this.mat; this.mesh.infiniteDistance = true; this.mesh.isPickable = false; this.mesh.alwaysSelectAsActiveMesh = true;
     scene.fogMode = 2; // EXP2
-    scene.clearColor = new Color4(0.7, 0.8, 0.9, 1); scene.ambientColor = new Color3(0.3, 0.3, 0.33);
+    scene.clearColor = new Color4(0.7, 0.8, 0.9, 1); scene.ambientColor = new Color3(0.38, 0.38, 0.42);
 
     const tex = new DynamicTexture('rainT', { width: 8, height: 64 }, scene, false);
     const c = tex.getContext() as CanvasRenderingContext2D; const g = c.createLinearGradient(0, 0, 0, 64);
@@ -145,8 +145,8 @@ export class Sky {
     const warm = [1.0, 0.62 + 0.33 * k2, 0.4 + 0.5 * k2];
     const sunC = mix3(warm, [0.55, 0.65, 1.0], 1 - smooth((e + 0.1) / 0.2));
     this.sun.diffuse.set(sunC[0], sunC[1], sunC[2]);
-    this.sun.intensity = (sunI * 1.25 + moonI) * overcast;
-    this.hemi.intensity = lerp(0.42, 0.95, this.dayF) * lerp(1, 0.9, this.cur.cover);
+    this.sun.intensity = (sunI * 1.45 + moonI) * overcast;
+    this.hemi.intensity = lerp(0.5, 1.08, this.dayF) * lerp(1, 0.94, this.cur.cover);
     const hd = mix3([0.2, 0.26, 0.5], mix3([0.95, 0.72, 0.62], [0.9, 0.94, 1], k2), this.dayF);
     this.hemi.diffuse.set(hd[0], hd[1], hd[2]);
     this.hemi.groundColor.set(hd[0] * 0.5, hd[1] * 0.48, hd[2] * 0.45);
