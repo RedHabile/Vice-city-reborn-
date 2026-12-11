@@ -111,6 +111,8 @@ export class Game {
     this.loadSave(false);
     const sx = this.px, sz = this.pz;
     await this.world.preload(sx, sz, (p) => { this.loadP = 0.3 + p * 0.6; this.stage = 'Quartiers de Neo Vice'; this.emitHud(true); });
+    await set('Personnages 3D', 0.91);
+    await this.peds.ready;
     await set('Véhicules', 0.95);
     this.spawnVeh(this.curCar, LOCS.carSpawn.x, LOCS.carSpawn.z, Math.PI / 2);
     this.camPos.set(LOCS.carSpawn.x + 8, 4, LOCS.carSpawn.z - 8);

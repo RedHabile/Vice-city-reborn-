@@ -1,5 +1,6 @@
 import type { Scene, ShadowGenerator } from './babylon';
 import { makeHuman, randomLook, type Human } from './character';
+import { loadHumanModel } from './human-model';
 import type { Mats } from './materials';
 import {
   CELL, DIRS, HALF, HW_ROW, HW_Z, I_MAX, I_MIN, J_MAX, TJ_MIN, cellOf, clamp, lerp, lerpAngle, mulberry32, signalState, type Vec2,
@@ -163,7 +164,11 @@ const A_MIN = 2 * I_MIN, A_MAX = 2 * I_MAX + 1, B_MIN = 2 * TJ_MIN, B_MAX = 2 * 
 
 export class Peds {
   list: Ped[] = []; max = 10; private rnd = mulberry32(777); private t = 0; private spawnT = 0;
-  constructor(private scene: Scene, private mats: Mats, private has: (i: number, j: number) => boolean, _shadow: ShadowGenerator | null) { void _shadow; }
+  private modelFactory: Awaited<ReturnType<typeof loadHumanModel>> | null = null;
+  readonly ready: Promise<void>;
+  constructor(private scene: Scene, private mats: Mats, private has: (i: number, j: number) => boolean, private shadow: ShadowGenerator | null) {
+    this.ready = loadHumanModel(scene).then((factory) => { this.modelFactory = factory; }).catch((error) => { console.warn('Modèle humain importé indisponible, retour aux PNJ procéduraux.', error); });
+  }
 
   private spawnNear(px: number, pz: number, camFwd: Vec2) {
     const ca = Math.floor(px / CELL) * 2, cb = Math.floor(pz / CELL) * 2;
@@ -173,7 +178,8 @@ export class Peds {
     const vx = (x - px) / dd, vz = (z - pz) / dd; if (vx * camFwd.x + vz * camFwd.z > 0.4 && dd < 90) return;
     const dirs: [number, number][] = []; if (a > A_MIN) dirs.push([-1, 0]); if (a < A_MAX) dirs.push([1, 0]); if (b > B_MIN) dirs.push([0, -1]); if (b < B_MAX) dirs.push([0, 1]);
     const [da, db] = dirs[Math.floor(this.rnd() * dirs.length)];
-    const human = makeHuman(this.scene, this.mats, randomLook(this.rnd), null);
+    const look = randomLook(this.rnd);
+    const human = this.modelFactory ? this.modelFactory(look, this.shadow) : makeHuman(this.scene, this.mats, look, this.shadow);
     const p: Ped = { human, a, b, ta: a + da, tb: b + db, x, z, h: 0, speed: 1.1 + this.rnd() * 0.7, phase: this.rnd() * 6, down: 0, fall: 0, dead: false };
     this.list.push(p);
   }
