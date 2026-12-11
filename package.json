@@ -1,12 +1,13 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "vice-city-reborn",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "tsc --noEmit"
   },
   "dependencies": {
     "@babylonjs/core": "^9.39.0",
@@ -25,5 +26,6 @@
     "typescript": "5.9.3",
     "vite": "7.3.7",
     "vite-plugin-singlefile": "2.3.0"
-  }
+  },
+  "description": "Vice City Reborn 3D open-world driving game"
 }
