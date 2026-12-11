@@ -59,7 +59,7 @@ function lampPost(c: Ctx, x: number, z: number, dirx: number, dirz: number) {
   const hx = x + dirx * 2.2, hz = z + dirz * 2.2;
   c.pl.box(x + dirx * 1.1, 8, z + dirz * 1.1, Math.abs(dirx) * 2.2 + 0.1, 0.1, Math.abs(dirz) * 2.2 + 0.1, [0.25, 0.26, 0.28]);
   c.lamp.box(hx, 7.9, hz, 0.8, 0.14, 0.4, [1, 1, 1]);
-  c.glow.flat(hx - 7, hz - 7, hx + 7, hz + 7, 0.17, [1, 1, 1]);
+  c.glow.flat(hx - 4.5, hz - 4.5, hx + 4.5, hz + 4.5, 0.17, [1, 1, 1]);
   col(c, x - 0.12, z - 0.12, x + 0.12, z + 0.12);
 }
 function signal(c: Ctx, cx: number, cz: number, sx: number, sz: number) {
@@ -412,7 +412,7 @@ function highwayCell(c: Ctx, r: Rnd) {
     const x = 20 + k * 40;
     pl.cyl(x, 5.5, 44, 0.14, 0.1, 11, 6, [0.3, 0.3, 0.33]); pl.box(x, 11, 40.5, 0.12, 0.12, 7, [0.3, 0.3, 0.33]); pl.box(x, 11, 47.5, 0.12, 0.12, 7, [0.3, 0.3, 0.33]);
     c.lamp.box(x, 10.8, 37.5, 0.5, 0.14, 1, [1, 1, 1]); c.lamp.box(x, 10.8, 50.5, 0.5, 0.14, 1, [1, 1, 1]);
-    c.glow.flat(x - 9, 28.5, x + 9, 46.5, 0.1, [1, 1, 1]); c.glow.flat(x - 9, 42.5, x + 9, 58.5, 0.1, [1, 1, 1]);
+    c.glow.flat(x - 4.5, 33, x + 4.5, 42, 0.1, [1, 1, 1]); c.glow.flat(x - 4.5, 46.5, x + 4.5, 55.5, 0.1, [1, 1, 1]);
     col(c, x - 0.2, 43.8, x + 0.2, 44.2);
   }
   // portique de signalisation
