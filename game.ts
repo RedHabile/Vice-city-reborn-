@@ -73,7 +73,6 @@ export class Game {
 
   constructor(public canvas: HTMLCanvasElement) {
     const dpr = window.devicePixelRatio || 1;
-    const ipad = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     this.tier = 2;
     this.engine = new Engine(canvas, true, { powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: false }, false);
     this.engine.setHardwareScalingLevel(1 / Math.min(dpr, TIERS[this.tier].ratio));
