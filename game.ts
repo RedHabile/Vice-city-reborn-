@@ -74,7 +74,7 @@ export class Game {
   constructor(public canvas: HTMLCanvasElement) {
     const dpr = window.devicePixelRatio || 1;
     const ipad = /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    this.tier = ipad ? 1 : 2;
+    this.tier = 2;
     this.engine = new Engine(canvas, true, { powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: false }, false);
     this.engine.setHardwareScalingLevel(1 / Math.min(dpr, TIERS[this.tier].ratio));
     this.scene = new Scene(this.engine); this.scene.skipPointerMovePicking = true; this.scene.autoClear = true;
@@ -99,7 +99,7 @@ export class Game {
     this.mats = new Mats(this.scene, this.tier >= 1 ? 512 : 256);
     await set('Ciel et lumières', 0.15);
     this.sky = new Sky(this.scene);
-    this.shadow = new ShadowGenerator(1024, this.sky.sun); this.shadow.usePercentageCloserFiltering = true; this.shadow.filteringQuality = ShadowGenerator.QUALITY_LOW; this.shadow.bias = 0.0006; this.shadow.normalBias = 0.02; this.shadow.setDarkness(0.4);
+    this.shadow = new ShadowGenerator(2048, this.sky.sun); this.shadow.usePercentageCloserFiltering = true; this.shadow.filteringQuality = ShadowGenerator.QUALITY_HIGH; this.shadow.bias = 0.00035; this.shadow.normalBias = 0.012; this.shadow.setDarkness(0.28);
     const sun = this.sky.sun; sun.autoUpdateExtends = false; sun.orthoLeft = -42; sun.orthoRight = 42; sun.orthoTop = 42; sun.orthoBottom = -42; sun.shadowMinZ = 1; sun.shadowMaxZ = 260;
     this.headSpot = new SpotLight('head', new Vector3(), new Vector3(0, 0, 1), 1.15, 8, this.scene); this.headSpot.intensity = 0; this.headSpot.range = 75; this.headSpot.diffuse = new Color3(1, 0.95, 0.8); this.headSpot.specular = new Color3(0.4, 0.4, 0.35);
     await set('Monde ouvert', 0.25);
@@ -124,7 +124,7 @@ export class Game {
     this.tier = t; const c = TIERS[t]; const dpr = window.devicePixelRatio || 1;
     this.engine.setHardwareScalingLevel(1 / Math.min(dpr, c.ratio));
     this.world?.setRadius(c.r0, c.r1); if (this.traffic) this.traffic.max = c.traffic; if (this.peds) this.peds.max = c.peds;
-    if (this.sky) this.sky.sun.shadowEnabled = c.shadow;
+    if (this.sky) this.sky.sun.shadowEnabled = true;
     if (this.sky) this.sky.fogBase = c.r1 <= 3 ? 0.0052 : 0.0042;
   }
   setQuality(q: 'auto' | 0 | 1 | 2) { if (q === 'auto') { this.auto = true; } else { this.auto = false; this.applyTier(q); } this.maxTier = 2; }
