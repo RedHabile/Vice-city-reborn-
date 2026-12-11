@@ -163,7 +163,7 @@ export class Game {
     const v = this.veh!; const s = v.spec;
     const sh = Math.sin(v.h), ch = Math.cos(v.h);
     let vf = v.vx * sh + v.vz * ch;
-    const condition = 0.58 + 0.42 * clamp(v.hp / 100, 0, 1); const maxV = s.maxSpeed * (1 + 0.08 * this.upgrades) * condition;
+    const condition = 0.08 + 0.92 * clamp(v.hp / 100, 0, 1); if (v.hp <= 0) { thr = 0; v.lights = false; } const maxV = s.maxSpeed * (1 + 0.08 * this.upgrades) * condition;
     let a = 0;
     if (thr > 0.02) { if (vf > -0.6) a += thr * s.accel * condition * (1 - Math.pow(Math.max(0, vf) / maxV, 1.7)); else a += s.brake; }
     v.braking = brk > 0.05 && vf > 0.5;
