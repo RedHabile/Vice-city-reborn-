@@ -100,7 +100,7 @@ export class Mats {
     const gr = gc.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,205,145,0.72)'); gr.addColorStop(0.38, 'rgba(255,170,90,0.24)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
     gc.fillStyle = gr; gc.fillRect(0, 0, 64, 64); gl.update(); gl.wrapU = gl.wrapV = Texture.CLAMP_ADDRESSMODE;
     this.glow = new StandardMaterial('glow', scene); this.glow.diffuseColor = Color3.Black(); this.glow.specularColor = Color3.Black();
-    this.glow.emissiveTexture = gl; gl.level = 0; this.glow.useAlphaFromEmissiveTexture = true; this.glow.disableLighting = true; this.glow.alpha = 1; this.glow.alphaMode = Constants.ALPHA_ADD; this.glow.disableDepthWrite = true; this.glow.backFaceCulling = false;
+    this.glow.diffuseTexture = gl; this.glow.useAlphaFromDiffuseTexture = true; this.glow.emissiveTexture = gl; gl.level = 0; this.glow.disableLighting = true; this.glow.alpha = 1; this.glow.alphaMode = Constants.ALPHA_ADD; this.glow.disableDepthWrite = true; this.glow.backFaceCulling = false;
     this.lamp = new StandardMaterial('lamp', scene); this.lamp.diffuseColor = Color3.Black(); this.lamp.specularColor = Color3.Black(); this.lamp.emissiveColor = new Color3(0.3, 0.28, 0.2);
     this.sigNS = new StandardMaterial('sigNS', scene); this.sigNS.diffuseColor = Color3.Black(); this.sigNS.specularColor = Color3.Black();
     this.sigEW = this.sigNS.clone('sigEW');
