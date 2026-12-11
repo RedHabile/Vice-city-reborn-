@@ -132,14 +132,15 @@ export async function loadHumanModel(scene: Scene): Promise<HumanModelFactory> {
     }
     const scale = look.scale ?? 1;
     root.scaling.setAll(scale);
+    const legL = new TransformNode('npc_leg_L', scene); legL.parent = root;
+    const legR = new TransformNode('npc_leg_R', scene); legR.parent = root;
+    const armL = new TransformNode('npc_arm_L', scene); armL.parent = root;
+    const armR = new TransformNode('npc_arm_R', scene); armR.parent = root;
     return {
       root,
       // Le modèle OBJ est un maillage statique sans squelette. Ces pivots gardent
       // l'interface Human compatible avec le jeu pendant qu'on prépare un rig.
-      legL: new TransformNode('npc_leg_L', scene),
-      legR: new TransformNode('npc_leg_R', scene),
-      armL: new TransformNode('npc_arm_L', scene),
-      armR: new TransformNode('npc_arm_R', scene),
+      legL, legR, armL, armR,
       walk(t, speed) {
         const amount = Math.min(1, Math.max(0, speed / 1.6));
         root.rotation.z = Math.sin(t) * amount * 0.018;
