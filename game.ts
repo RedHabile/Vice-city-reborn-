@@ -142,6 +142,9 @@ export class Game {
     const v = this.veh!; const m = v.model;
     m.root.position.set(v.x, 0, v.z); m.root.rotation.y = v.h;
     m.body.rotation.x = v.pitch; m.body.rotation.z = v.roll;
+    const damage = 1 - clamp(v.hp / 100, 0, 1);
+    m.body.scaling.set(1 - damage * 0.018, 1 - damage * 0.045, 1 - damage * 0.025);
+    m.paintMat.diffuseColor = Color3.FromHexString(this.colors[v.id] ?? v.spec.color).scale(1 - damage * 0.2);
     const sp = Math.hypot(v.vx, v.vz);
     const kmh = sp * 3.6;
     m.wheels.forEach((w, k) => {
@@ -160,9 +163,9 @@ export class Game {
     const v = this.veh!; const s = v.spec;
     const sh = Math.sin(v.h), ch = Math.cos(v.h);
     let vf = v.vx * sh + v.vz * ch;
-    const maxV = s.maxSpeed * (1 + 0.08 * this.upgrades) * (v.hp < 25 ? 0.7 : 1);
+    const condition = 0.58 + 0.42 * clamp(v.hp / 100, 0, 1); const maxV = s.maxSpeed * (1 + 0.08 * this.upgrades) * condition;
     let a = 0;
-    if (thr > 0.02) { if (vf > -0.6) a += thr * s.accel * (1 - Math.pow(Math.max(0, vf) / maxV, 1.7)); else a += s.brake; }
+    if (thr > 0.02) { if (vf > -0.6) a += thr * s.accel * condition * (1 - Math.pow(Math.max(0, vf) / maxV, 1.7)); else a += s.brake; }
     v.braking = brk > 0.05 && vf > 0.5;
     if (brk > 0.02) { if (vf > 0.8) a -= brk * s.brake; else a -= brk * s.accel * 0.5 * (1 - Math.pow(Math.max(0, -vf) / (maxV * 0.25), 1.5)); }
     if (Math.abs(vf) > 0.2) a -= Math.sign(vf) * (0.4 + (thr < 0.02 ? 1.3 : 0) + (hand ? 7 : 0));
@@ -235,7 +238,7 @@ export class Game {
       const ch = Math.cos(v.h), sh = Math.sin(v.h); const nr = nx * ch - nz * sh;
       v.steer *= 0.7; void nr;
       const imp = -vn;
-      if (imp > 3) { v.hp = Math.max(0, v.hp - (imp - 2.5) * 2.2); this.audio.thump(imp); this.shake = Math.min(1, imp / 18); if (this.inCar) this.hpMap[v.id] = v.hp; }
+      if (imp > 3) { v.hp = Math.max(0, v.hp - (imp - 2.5) * 3.0); this.audio.thump(imp); this.shake = Math.min(1, imp / 18); if (this.inCar) this.hpMap[v.id] = v.hp; }
       v.vx *= 0.985; v.vz *= 0.985;
       v.vfPrev = v.vx * Math.sin(v.h) + v.vz * Math.cos(v.h);
       // couple : un impact à l'avant fait pivoter la voiture
@@ -248,9 +251,9 @@ export class Game {
     const mag = Math.min(1, Math.hypot(mx, my));
     const yaw = this.footYaw; const fx = Math.sin(yaw), fz = Math.cos(yaw);
     const dx = fx * my + fz * mx, dz = fz * my - fx * mx;
-    const sp = mag > 0.05 ? (sprint || mag > 0.88 ? 6.4 : 1.6 + mag * 2.6) : 0;
+    const sp = mag > 0.05 ? (sprint ? 7.1 : 1.2 + mag * 3.2) : 0;
     const tvx = mag > 0.05 ? (dx / mag) * sp : 0, tvz = mag > 0.05 ? (dz / mag) * sp : 0;
-    this.pvx = damp(this.pvx, tvx, 12, dt); this.pvz = damp(this.pvz, tvz, 12, dt);
+    const response = mag > 0.05 ? 15 : 19; this.pvx = damp(this.pvx, tvx, response, dt); this.pvz = damp(this.pvz, tvz, response, dt);
     this.px += this.pvx * dt; this.pz += this.pvz * dt;
     const spd = Math.hypot(this.pvx, this.pvz);
     if (spd > 0.3) this.ph = lerpAngle(this.ph, Math.atan2(this.pvx, this.pvz), Math.min(1, dt * 12));
