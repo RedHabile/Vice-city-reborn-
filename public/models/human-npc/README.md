@@ -1,16 +1,16 @@
 # Personnage humain 3D
 
-Ce dossier contient le premier modèle humain importé pour Vice City Reborn.
+Premier modèle humain importé pour Vice City Reborn.
 
 ## Fichiers
 - `human-npc.obj` : géométrie du personnage.
-- `human-npc.mtl` : matériaux et couleurs du personnage.
+- `A-highly-realistic-3D-human-male-NPC-for-a-premium-open-world-crime-action-video.mtl` : matériaux et couleurs. Le fichier OBJ référence ce nom exact.
 
 ## État de préparation
 - Format source : OBJ + MTL.
 - Le MTL contient des couleurs de matériaux, mais aucune texture image externe référencée.
 - Aucun squelette (rig) ni animation n'est fourni.
-- Le modèle doit être converti ou chargé avec un chargeur OBJ compatible avant d'être utilisé dans Babylon.js.
-- Pour des PNJ animés, il faudra ensuite un modèle riggé avec des animations, idéalement exporté en GLB.
+- Le modèle n'est pas encore branché au système de PNJ. Il faut d'abord le convertir ou le charger correctement dans Babylon.js.
+- Pour obtenir des PNJ animés, il faudra un modèle riggé, idéalement exporté en GLB avec ses animations.
 
-Ne pas supprimer le fichier MTL : il accompagne le fichier OBJ.
+Ne pas renommer le fichier MTL sans modifier également la ligne `mtllib` du fichier OBJ.
