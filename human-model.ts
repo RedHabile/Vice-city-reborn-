@@ -58,6 +58,7 @@ function parseObj(source: string): Map<string, GroupData> {
       VertexData.ComputeNormals(data.positions, Array.from({ length: data.positions.length / 3 }, (_, i) => i), data.normals);
     }
   }
+  if (groups.size === 0) throw new Error('Le fichier OBJ ne contient aucun groupe de triangles valide');
   return groups;
 }
 
@@ -66,10 +67,11 @@ function modelGroups(): Promise<Map<string, GroupData>> {
     const base = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
     parsedModel = fetch(base + 'models/human-npc/human-npc.obj')
       .then((response) => {
-        if (!response.ok) throw new Error('Impossible de charger le modèle humain OBJ');
+        if (!response.ok) throw new Error('Impossible de charger le modèle humain OBJ (' + response.status + ')');
         return response.text();
       })
-      .then(parseObj);
+      .then(parseObj)
+      .catch((error) => { parsedModel = null; throw error; });
   }
   return parsedModel;
 }
@@ -104,6 +106,7 @@ function getMaterial(scene: Scene, cache: Map<string, StandardMaterial>, name: s
     material.diffuseColor = new Color3(rgb[0], rgb[1], rgb[2]);
     material.specularColor = new Color3(0.16, 0.16, 0.16);
     material.specularPower = name === 'skin' ? 52 : 32;
+    material.backFaceCulling = false;
     cache.set(key, material);
   }
   return material;
@@ -122,11 +125,16 @@ export async function loadHumanModel(scene: Scene): Promise<HumanModelFactory> {
       const vertexData = new VertexData();
       vertexData.positions = data.positions;
       vertexData.normals = data.normals;
+      // OBJ triangulé en triangles non partagés : indices explicites pour garantir le rendu WebGL.
+      vertexData.indices = Array.from({ length: data.positions.length / 3 }, (_, i) => i);
       vertexData.applyToMesh(mesh, true);
       mesh.parent = root;
       mesh.material = getMaterial(scene, cache!, materialName, colorForMaterial(materialName, look));
       mesh.isPickable = false;
+      mesh.isVisible = true;
+      mesh.visibility = 1;
       mesh.receiveShadows = true;
+      mesh.alwaysSelectAsActiveMesh = true;
       meshes.push(mesh);
       if (shadow) shadow.addShadowCaster(mesh);
     }
@@ -138,8 +146,6 @@ export async function loadHumanModel(scene: Scene): Promise<HumanModelFactory> {
     const armR = new TransformNode('npc_arm_R', scene); armR.parent = root;
     return {
       root,
-      // Le modèle OBJ est un maillage statique sans squelette. Ces pivots gardent
-      // l'interface Human compatible avec le jeu pendant qu'on prépare un rig.
       legL, legR, armL, armR,
       walk(t, speed) {
         const amount = Math.min(1, Math.max(0, speed / 1.6));
